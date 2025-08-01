@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "全局时间锁TimeLock",
+  "version": "2.0",
+  "description": "在任意网页或弹窗选择预估浏览的时间，它会在时间结束后弹出，这对时间管理有明显帮助,by Linger87th",
+  "permissions": ["storage", "alarms", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["content.js"],
+    "run_at": "document_end"
+  }],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon16.png",
+      "24": "icon24.png",
+      "32": "icon32.png"
+    }
+  }
+}
